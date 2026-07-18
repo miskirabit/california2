@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0e0e10;
+  --panel: #18181c;
+  --panel-2: #212126;
+  --border: #2a2a32;
+  --border-2: #35353f;
+  --text: #f2f2f5;
+  --muted: #8a8a93;
+  --accent: #ff254e;
+  --accent-2: #ff4d6d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(900px 520px at 8% -10%, rgba(255, 35, 78, 0.14), transparent 65%),
+    radial-gradient(700px 500px at 100% 15%, rgba(116, 72, 255, 0.08), transparent 65%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 18px;
+  line-height: 1.5;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Range inputs */
+input[type="range"] {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 37, 78, 0.34), #333);
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #1e1e24;
+  box-shadow: 0 2px 8px rgba(255, 37, 78, 0.45);
+  cursor: pointer;
+  transition: 0.12s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Color inputs */
+input[type="color"] {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+  box-shadow: 0 0 0 2px var(--border);
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 8px;
+}
+
+/* Animations */
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-panel-in {
+  animation: panelIn 0.2s ease;
+}
+
+/* Toast animation */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toastIn 0.2s ease;
+}
+
+/* Focus styles */
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
